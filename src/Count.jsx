@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 
 function Count() {
-
-  const [list, setList] = useState(() => {
-    const savedTask = localStorage.getItem("tasks");
+ 
+  const [list, setList] = useState(() => {  // helps us update the states of the comp 
+    const savedTask = localStorage.getItem("tasks"); 
     if (savedTask) {
       return JSON.parse(savedTask);
     } 
@@ -11,8 +11,9 @@ function Count() {
       return [];
     }
   });
+  const [filter, setFilter] = useState("all")
 
-  useEffect(() => {
+  useEffect(() => {  // 
     localStorage.setItem("tasks", JSON.stringify(list));
   }, [list]);
 
@@ -24,36 +25,70 @@ function Count() {
     }
     document.getElementById("newTask").value = "";
     const newTask = {
+      id: Date.now(),
       text: tasks,
       completed: false,
     };
     setList([...list, newTask]);
   };
 
-  const removeTask = (index) => {
-    setList(list.filter((_, i) => i !== index));
+  const removeTask = (id) => {
+    setList(list.filter((task )=> task.id !== id));
   };
 
-  const toggleTask = (index) => {
+  const toggleTask = (id) => {
     setList(
-      list.map((task, i) =>
-        i === index ? { ...task, completed: !task.completed } : task )
+      list.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task )
     );
   };
-  const sortedList = [...list].sort((a, b) => a.completed - b.completed);
+  const filteredList = useMemo(() => { // when you want the component to remember some value. 
+    if(filter === "active"){ 
+      return list.filter((task) => !task.completed); // returns incomplete tasks
+    }
+    if(filter === 'completed'){
+      return list.filter((task) => task.completed); //returnd completed task
+    }
+    return list;  } ,
+    [list,filter]);
+    
+    const taskCount= useMemo(()=> {
+      const total= list.length;
+      const completed= list.filter((task)=> task.completed).length;
+      const active= total-completed;
+
+      return {total, completed, active} ; },
+      [list]
+    );
+  
+  
+  const sortedList = [...filteredList].sort((a, b) => a.completed - b.completed);
   return (
     <>
       <h1 className="main-heading">To-Do List ✏️</h1>
-      <div className="form">
+    <div className="inputArea">
         <input className="textarea" id="newTask" type="text" placeholder="What needs to be done?"></input>
-        <button className="buttons" onClick={updateList}> Add Task </button>
+        <button className="taskbuttons" onClick={updateList}> Add Task </button>
+        </div>
+            <div className="filter-controls">
+          <button className="buttons1 " onClick={() => setFilter("all")}>All</button>
+          <button className="buttons1" onClick={() => setFilter("active")}>Active</button>
+          <button className="buttons1" onClick={() => setFilter("completed")}>Completed</button>
+      </div>
+         <div className="form">
+    
+      <div className="task-counts">
+          <span>Total: {taskCount.total}</span>
+          <span>Active: {taskCount.active}</span>
+          <span>Completed: {taskCount.completed}</span>
+  </div>
         <h1>Tasks: </h1>
         <ul>
-          {sortedList.map((task, index) => (
-            <li key={index} className={task.completed ? "completed" : ""} >
-              <input type="checkbox" checked={task.completed} onChange={() => toggleTask(index)}></input>
+          {sortedList.map((task) => (
+            <li key={task.id} className={task.completed ? "completed" : ""} >
+              <input type="checkbox" checked={task.completed} onChange={() => toggleTask(task.id)}></input>
               <span>{task.text}</span>
-              <button className="deleteButton" onClick={() => removeTask(index)} >Delete</button>
+              <button className="deleteButton" onClick={() => removeTask(task.id)} >Delete</button>
             </li>
           ))}
         </ul>

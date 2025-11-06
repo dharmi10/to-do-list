@@ -1,12 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Barrio&family=Caprasimo&family=Chewy&family=Edu+VIC+WA+NT+Beginner:wght@400..700&family=Momo+Trust+Display&display=swap');
+#root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
 body {
   display: flex;
   flex-direction: column; 
   align-items: center; 
   min-height: 100vh;
+  align-self: center;
+
   margin: 0;
   padding-top: 20px;
-  background-color: #F4F6FA;
+background: linear-gradient(135deg, #E0EAFC 0%, #CFDEF3 100%);
+}
+
+.inputArea{
+width: 750px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+  
+  /* Shadow for the whole component */
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
 .main-heading {
@@ -18,43 +38,79 @@ body {
 }
 
 .form {
-  border: 2px solid black;
-  border-radius: 8px;
-  padding: 20px;
+   background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 25px 30px;
   width: 750px;
-  background-color:#FFFFFF;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box; 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form .textarea {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  margin-bottom: 10px;
-  font-size: 1em;
-  width: 100%; 
+
+ .textarea {
+
+flex-grow: 1; 
+  border: none; 
+  border-radius: 12px 0 0 12px;
+  padding: 18px 25px; 
+  font-size: 1.1em;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background-color: #f9faff; 
+  outline: none; 
+  width: auto;
+  margin: 0;
   box-sizing: border-box; 
+  transition: background-color 0.3s ease;
 }
 
-.form .buttons {
-  padding: 10px 15px;
-  background-color: #3B82F6;
+.taskbuttons{
+background: linear-gradient(90deg, #3B82F6, #60A5FA);
   color: white;
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
+  border-radius: 0 12px 12px 0; /* Rounds the RIGHT side */
+  font-weight: 600;
   font-size: 1em;
-  transition: background-color 0.2s ease;
-  align-self: center; 
+  cursor: pointer;
+  padding: 18px 25px; /* Match the input's padding */
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+  
+  /* We add 'flex-shrink: 0' so it doesn't get squeezed */
+  flex-shrink: 0
+
  
 }
+.taskbuttons:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+}
+ .buttons1 {
+  background: linear-gradient(90deg, #3B82F6, #60A5FA);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+  padding: 14px;
 
-.form .buttons:hover {
+  
+ 
+}
+ .form .buttons:hover {
   background-color: #1D4ED8;
 }
+ .buttons1:hover {
+  transform: scale(1.05);
+  background-color: #0d276d;
+}
+
 
 .form h1 {
   font-size: 1.5em;
@@ -91,15 +147,44 @@ body {
 }
 
 .form .deleteButton {
-  background-color:#3B82F6;
-  color: white;
-  padding: 8px;
+  background: #F87171;
   border: none;
-  border-radius: 5px;
-  cursor: pointer; 
-  flex-shrink: 0; 
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .form .deleteButton:hover {
-  background-color:#1D4ED8;
+  background: #DC2626;
+  transform: scale(1.05);
+}
+
+
+.filter-controls {
+  width: 750px;
+  box-sizing: border-box;
+  display: flex; 
+  justify-content: center;
+  gap: 15px;      
+  margin-top: 15px; 
+  margin-bottom: 15px;
+
+}
+
+.task-counts {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.task-counts span {
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #E0E7FF, #C7D2FE);
+  color: #1E3A8A;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(30,58,138,0.15);
 }
