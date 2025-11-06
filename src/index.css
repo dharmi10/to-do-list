@@ -13,7 +13,7 @@ body {
   align-self: center;
 
   margin: 0;
-  padding-top: 20px;
+  padding-top: 20px 15px;
 background: linear-gradient(135deg, #E0EAFC 0%, #CFDEF3 100%);
 }
 
@@ -23,8 +23,6 @@ width: 750px;
   display: flex;
   justify-content: center;
   margin-bottom: 25px;
-  
-  /* Shadow for the whole component */
   border-radius: 12px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
@@ -42,7 +40,8 @@ width: 750px;
   backdrop-filter: blur(12px);
   border-radius: 20px;
   padding: 25px 30px;
-  width: 750px;
+  width: 100%;
+  max-width: 750px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
   
@@ -71,15 +70,13 @@ flex-grow: 1;
 background: linear-gradient(90deg, #3B82F6, #60A5FA);
   color: white;
   border: none;
-  border-radius: 0 12px 12px 0; /* Rounds the RIGHT side */
+  border-radius: 0 12px 12px 0; 
   font-weight: 600;
   font-size: 1em;
   cursor: pointer;
-  padding: 18px 25px; /* Match the input's padding */
+  padding: 18px 25px; 
   box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
   transition: all 0.3s ease;
-  
-  /* We add 'flex-shrink: 0' so it doesn't get squeezed */
   flex-shrink: 0
 
  
@@ -187,4 +184,49 @@ background: linear-gradient(90deg, #3B82F6, #60A5FA);
   color: #1E3A8A;
   font-weight: 600;
   box-shadow: 0 2px 10px rgba(30,58,138,0.15);
+}
+@media (max-width: 700px) {
+
+  .main-heading {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+  .form {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .inputArea {
+    flex-direction: column;
+    border-radius: 12px; 
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .textarea {
+    border-radius: 12px 12px 0 0; 
+    text-align: center;
+  }
+
+  .taskbuttons {
+    border-radius: 0 0 12px 12px; 
+  }
+
+
+  .filter-controls {
+    border-radius: 12px; 
+    padding: 8px;
+    gap: 8px;
+  }
+  
+  .buttons1 {
+   flex-grow: 1;  
+    flex-basis: 0;  
+    padding: 12px 5px;
+  }
+
+
+  .task-counts {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
