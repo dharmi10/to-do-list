@@ -13,17 +13,17 @@ function Count() {
   });
   const [filter, setFilter] = useState("all")
 
-  useEffect(() => {  // 
+  useEffect(() => {  // used to connect to some external comp 
     localStorage.setItem("tasks", JSON.stringify(list));
   }, [list]);
 
   const updateList = () => {
-    const tasks = document.getElementById("newTask").value;
+    const tasks = document.getElementById("newTasks").value;
     if (tasks.trim() === "") {
       alert("Please enter a value");
       return;
     }
-    document.getElementById("newTask").value = "";
+    document.getElementById("newTasks").value = "";
     const newTask = {
       id: Date.now(),
       text: tasks,
@@ -67,7 +67,7 @@ function Count() {
     <>
       <h1 className="main-heading">To-Do List ✏️</h1>
     <div className="inputArea">
-        <input className="textarea" id="newTask" type="text" placeholder="What needs to be done?"></input>
+        <input className="textarea" id="newTasks" type="text" placeholder="What needs to be done?"></input>
         <button className="taskbuttons" onClick={updateList}> Add Task </button>
         </div>
             <div className="filter-controls">
@@ -83,7 +83,7 @@ function Count() {
           <span>Completed: {taskCount.completed}</span>
   </div>
         <h1>Tasks: </h1>
-        <ul>
+   <ul>
           {sortedList.map((task) => (
             <li key={task.id} className={task.completed ? "completed" : ""} >
               <input type="checkbox" checked={task.completed} onChange={() => toggleTask(task.id)}></input>
